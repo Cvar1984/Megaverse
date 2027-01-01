@@ -595,11 +595,17 @@ private fun androidx.compose.foundation.layout.BoxScope.Chrome(readout: Readout?
     if (readout == null) return
     val round = LocalConfiguration.current.isScreenRound
 
+    // AppScaffold draws the clock across the top of the screen, so the name starts
+    // underneath it. The clock is text and grows with the watch's font size, so the
+    // room left for it is measured in sp, not dp: a fixed gap that clears the clock
+    // at the default size is overlapped by it at a larger one.
+    val belowClock = with(androidx.compose.ui.platform.LocalDensity.current) { 22.sp.toDp() } + 4.dp
+
     Column(
         Modifier
             .align(Alignment.TopCenter)
             .fillMaxWidth(chordFraction(round, NAME_ROW))
-            .padding(top = 16.dp),
+            .padding(top = belowClock),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // Not pushed hard against the rim: the screen is round, so the rows at the
